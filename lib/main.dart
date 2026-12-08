@@ -20,74 +20,24 @@ class KnifeSkin {
   final String name;
   final int unlockLevel;
   final Color? tintColor;
-  final List<Color> glowColors;
 
   const KnifeSkin({
     required this.id,
     required this.name,
     required this.unlockLevel,
     this.tintColor,
-    required this.glowColors,
   });
 }
 
 const List<KnifeSkin> kKnifeSkins = [
-  KnifeSkin(
-    id: 0,
-    name: 'Classic Steel',
-    unlockLevel: 1,
-    tintColor: null,
-    glowColors: [Colors.white70, Colors.grey],
-  ),
-  KnifeSkin(
-    id: 1,
-    name: 'Emerald Edge',
-    unlockLevel: 3,
-    tintColor: Color(0xFF00E676),
-    glowColors: [Color(0xFF00E676), Color(0xFF1B5E20)],
-  ),
-  KnifeSkin(
-    id: 2,
-    name: 'Royal Gold',
-    unlockLevel: 6,
-    tintColor: Color(0xFFFFD54F),
-    glowColors: [Color(0xFFFFD54F), Color(0xFFFF6F00)],
-  ),
-  KnifeSkin(
-    id: 3,
-    name: 'Crimson Fury',
-    unlockLevel: 9,
-    tintColor: Color(0xFFFF5252),
-    glowColors: [Color(0xFFFF5252), Color(0xFFB71C1C)],
-  ),
-  KnifeSkin(
-    id: 4,
-    name: 'Frost Bite',
-    unlockLevel: 12,
-    tintColor: Color(0xFF40C4FF),
-    glowColors: [Color(0xFF40C4FF), Color(0xFF01579B)],
-  ),
-  KnifeSkin(
-    id: 5,
-    name: 'Shadow Amethyst',
-    unlockLevel: 15,
-    tintColor: Color(0xFFE040FB),
-    glowColors: [Color(0xFFE040FB), Color(0xFF4A148C)],
-  ),
-  KnifeSkin(
-    id: 6,
-    name: 'Solar Flare',
-    unlockLevel: 18,
-    tintColor: Color(0xFFFF9100),
-    glowColors: [Color(0xFFFF9100), Color(0xFFE65100)],
-  ),
-  KnifeSkin(
-    id: 7,
-    name: 'Dragon Relic',
-    unlockLevel: 22,
-    tintColor: Color(0xFF64FFDA),
-    glowColors: [Color(0xFF64FFDA), Color(0xFFFFD740)],
-  ),
+  KnifeSkin(id: 0, name: 'Classic Steel', unlockLevel: 1, tintColor: null),
+  KnifeSkin(id: 1, name: 'Emerald Edge', unlockLevel: 3, tintColor: Color(0xFF00E676)),
+  KnifeSkin(id: 2, name: 'Royal Gold', unlockLevel: 6, tintColor: Color(0xFFFFD54F)),
+  KnifeSkin(id: 3, name: 'Crimson Fury', unlockLevel: 9, tintColor: Color(0xFFFF5252)),
+  KnifeSkin(id: 4, name: 'Frost Bite', unlockLevel: 12, tintColor: Color(0xFF40C4FF)),
+  KnifeSkin(id: 5, name: 'Shadow Amethyst', unlockLevel: 15, tintColor: Color(0xFFE040FB)),
+  KnifeSkin(id: 6, name: 'Solar Flare', unlockLevel: 18, tintColor: Color(0xFFFF9100)),
+  KnifeSkin(id: 7, name: 'Dragon Relic', unlockLevel: 22, tintColor: Color(0xFF64FFDA)),
 ];
 
 class WoodenKnivesApp extends StatelessWidget {
@@ -215,7 +165,7 @@ class _GameScreenState extends State<GameScreen> {
                     width: 45,
                     height: 5,
                     decoration: BoxDecoration(
-                      color: Colors.amber.withOpacity(0.4),
+                      color: Colors.amber.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
@@ -232,7 +182,7 @@ class _GameScreenState extends State<GameScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Reach higher stages to unlock legendary blades',
-                    style: TextStyle(fontSize: 13, color: Colors.white.withOpacity(0.7)),
+                    style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.7)),
                   ),
                   const SizedBox(height: 18),
                   GridView.builder(
@@ -261,8 +211,8 @@ class _GameScreenState extends State<GameScreen> {
                           duration: const Duration(milliseconds: 200),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? Colors.amber.withOpacity(0.22)
-                                : Colors.black.withOpacity(0.45),
+                                ? Colors.amber.withValues(alpha: 0.22)
+                                : Colors.black.withValues(alpha: 0.45),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: isSelected
@@ -282,7 +232,7 @@ class _GameScreenState extends State<GameScreen> {
                                     child: ColorFiltered(
                                       colorFilter: skin.tintColor != null
                                           ? ColorFilter.mode(
-                                              skin.tintColor!.withOpacity(0.55),
+                                              skin.tintColor!.withValues(alpha: 0.55),
                                               BlendMode.srcATop,
                                             )
                                           : const ColorFilter.mode(
@@ -298,4 +248,15 @@ class _GameScreenState extends State<GameScreen> {
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 6),
                                   child: Text(
-
+                                    skin.name.split(' ').first,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      color: isSelected ? Colors.amber : Colors.white70,
+                                    ),
+                                  ),
+                                )
+                              else
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 6),
+                                  child: Row(
